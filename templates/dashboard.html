@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🌸 Hello {{ name }}!</h2>
+
+<h3>🌸 Finance Summary</h3>
+<p>Total Income: ₹{{ total_income }}</p>
+<p>Total Expense: ₹{{ total_expense }}</p>
+<p>Savings: ₹{{ savings_progress }}</p>
+<div class="progress-container">
+    <div class="progress-bar" style="width: {{ savings_percent }}%">{{ savings_percent }}%</div>
+</div>
+
+<h3>🌸 Skills Shared: {{ skills_taught }}</h3>
+<div class="progress-container">
+    <div class="progress-bar" style="width: {{ skill_percent }}%">{{ skill_percent }}%</div>
+</div>
+
+<h3>🌸 Success Stories</h3>
+<ul>
+    {% for s in stories %}
+        <li>{{ s['story'] }}</li>
+    {% endfor %}
+</ul>
+
+<h3>🌸 Add Your Story</h3>
+<form method="POST" action="{{ url_for('add_story') }}">
+    <input type="text" name="story" required>
+    <button type="submit">Add</button>
+</form>
+{% endblock %}

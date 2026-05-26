@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Register</h2>
+    <form method="POST">
+        Name:<br>
+        <input type="text" name="name" required><br>
+        Email:<br>
+        <input type="email" name="email" required><br>
+        Password:<br>
+        <input type="password" name="password" required><br>
+        PIN:<br>
+        <input type="text" name="pin"><br>
+        <button type="submit">Register</button>
+    </form>
+</div>
+{% endblock %}

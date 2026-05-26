@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>She Builds App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="app-name">SHE BUILDS</div>
+    <div class="nav-links">
+        <a href="{{ url_for('index') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}" class="{% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('finance') }}" class="{% if request.path == '/finance' %}active{% endif %}">Finance</a>
+            <a href="{{ url_for('skill_swap') }}" class="{% if request.path == '/skill' %}active{% endif %}">Skill Swap</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="{% if request.path == '/login' %}active{% endif %}">Login</a>
+            <a href="{{ url_for('register') }}" class="{% if request.path == '/register' %}active{% endif %}">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

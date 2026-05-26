@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🌸 Finance Tracker - SHE BUILDS</h2>
+
+<form method="POST">
+    Type:
+    <select name="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select><br>
+    Amount: <input type="number" step="0.01" name="amount" required><br>
+    Goal (optional): <input type="text" name="goal_name"><br>
+    <button type="submit">Add</button>
+</form>
+
+<h3>🌸 Totals</h3>
+<button type="button" id="toggleFinance">Hide/Show Amounts</button>
+<p>Total Income: ₹<span class="finance-amount">{{ total_income }}</span></p>
+<p>Total Expense: ₹<span class="finance-amount">{{ total_expense }}</span></p>
+<p>Savings: ₹<span class="finance-amount">{{ savings }}</span></p>
+<div class="progress-container">
+    <div class="progress-bar" style="width: {{ savings_percent }}%">{{ savings_percent }}%</div>
+</div>
+
+<h3>🌸 All Records</h3>
+<table>
+<tr><th>Type</th><th>Amount</th><th>Goal</th><th>Date</th></tr>
+{% for f in finance_data %}
+<tr>
+    <td>{{ f['type'] }}</td>
+    <td>{{ f['amount'] }}</td>
+    <td>{{ f['goal_name'] }}</td>
+    <td>{{ f['date'] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<script>
+const toggleBtn = document.getElementById("toggleFinance");
+const amounts = document.querySelectorAll(".finance-amount");
+let hidden = false;
+
+// store original values in data-value
+amounts.forEach(a => a.setAttribute("data-value", a.textContent));
+
+toggleBtn.addEventListener("click", () => {
+    hidden = !hidden;
+    amounts.forEach(a => a.textContent = hidden ? "****" : a.getAttribute("data-value"));
+});
+</script>
+{% endblock %}

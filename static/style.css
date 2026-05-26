@@ -1,0 +1,166 @@
+/* ------------------ General ------------------ */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    position: relative;
+}
+
+/* Background image and overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('background.jpg'); /* path inside static folder */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: -2;  /* behind everything */
+}
+
+/* Semi-transparent overlay to make content readable */
+body::after {
+    content: "";
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(255,255,255,0.7); /* white overlay with 70% opacity */
+    z-index: -1;  /* above image but behind content */
+}
+
+/* ------------------ Navigation bar ------------------ */
+nav {
+    display: flex;
+    justify-content: space-between; /* App name left, links right */
+    align-items: center;
+    background: rgba(255,111,163,0.9);  /* slightly transparent */
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+/* App name in nav */
+nav .app-name {
+    font-size: 22px;
+    font-weight: bold;
+    margin-right: 20px;
+    color: #fff;
+}
+
+/* Flex container for right-side links */
+nav .nav-links {
+    display: flex;
+    gap: 12px; /* spacing between links */
+    align-items: center;
+}
+
+/* Links padding and rounded corners for hover effect */
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px; /* space between icon and text */
+}
+
+/* Hover highlight */
+nav a:hover {
+    background-color: #fff;
+    color: #ff6fa3;
+}
+
+/* Active page highlight */
+nav a.active {
+    background-color: #ff6fa3;
+    color: #fff;
+}
+
+/* Show logged-in user name */
+.user-name {
+    color: white;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Search bar in navbar */
+.nav-search {
+    display: flex;
+    align-items: center;
+}
+
+.nav-search input {
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid #ff6fa3;
+    outline: none;
+}
+
+.nav-search button {
+    background-color: #ff6fa3;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.nav-search button:hover {
+    background-color: #fff;
+    color: #ff6fa3;
+}
+
+/* ------------------ Content ------------------ */
+.content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.85); /* makes content stand out */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* ------------------ Headings ------------------ */
+h2, h3 {
+    color: #ff6fa3;
+}
+
+/* ------------------ Tables ------------------ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid #ff6fa3;
+}
+
+th, td {
+    padding: 8px;
+    text-align: center;
+}
+
+/* ------------------ Progress bars ------------------ */
+.progress-container {
+    width: 100%;
+    background-color: #ffd6e8;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    background-color: #ff6fa3;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    border-radius: 10px;
+}

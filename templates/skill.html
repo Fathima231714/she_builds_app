@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🌸 Skill Swap - SHE BUILDS</h2>
+
+<form method="POST">
+    Skill I Can Teach: <input type="text" name="skill_can_teach" required><br>
+    Skill I Want to Learn: <input type="text" name="skill_want_to_learn" required><br>
+    Contact Info: <input type="text" name="contact_info" required><br>
+    <button type="submit">Add Skill</button>
+</form>
+
+<h3>🌸 All Users Skills</h3>
+<input type="text" id="skillSearch" placeholder="Search skills..." style="margin-bottom:10px;padding:5px;width:200px;">
+<table id="skillsTable">
+<tr><th>Teach</th><th>Learn</th><th>Contact</th></tr>
+{% for s in skills %}
+<tr>
+    <td>{{ s['skill_can_teach'] }}</td>
+    <td>{{ s['skill_want_to_learn'] }}</td>
+    <td>{{ s['contact_info'] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<script>
+const input = document.getElementById("skillSearch");
+const table = document.getElementById("skillsTable");
+
+input.addEventListener("keyup", () => {
+    const filter = input.value.toLowerCase();
+    const rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) { // skip header
+        const teach = rows[i].cells[0].textContent.toLowerCase();
+        const learn = rows[i].cells[1].textContent.toLowerCase();
+        rows[i].style.display = (teach.includes(filter) || learn.includes(filter)) ? "" : "none";
+    }
+});
+</script>
+{% endblock %}
